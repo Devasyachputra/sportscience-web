@@ -95,6 +95,27 @@ body {
   }
 }
 
+/* ===== Styling Kontak & Tombol WhatsApp Tim ===== */
+.wa-btn-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background-color: var(--forest);
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.wa-btn-link:hover {
+  background-color: var(--forest-bright);
+  transform: translateY(-1px);
+}
+
 /* ===== Animasi Modal Fade & Pull Up / Pull Down ===== */
 #articleModal {
   opacity: 0;

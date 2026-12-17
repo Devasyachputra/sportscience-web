@@ -138,6 +138,50 @@
     }
   ];
 
+  var WA_CONTACTS = [
+    {
+      name: 'Ariel Feri Ardiansyah',
+      phone: '0851-7232-1472',
+      wa: '6285172321472'
+    },
+    {
+      name: 'Muhammad Julian Zidane',
+      phone: '0857-7554-0717',
+      wa: '6285775540717'
+    },
+    {
+      name: 'Fachrezy Bayhaqi',
+      phone: '0899-7347-755',
+      wa: '628997347755'
+    },
+    {
+      name: 'Muhammad Aziz Azh Sidiqi',
+      phone: '0812-9001-2384',
+      wa: '6281290012384'
+    },
+    {
+      name: 'Nathanael F.N',
+      phone: '0822-4636-5579',
+      wa: '6282246365579'
+    }
+  ];
+
+  /* ===== Render Opsional Kontak WhatsApp jika wadah #waContactsGrid ada ===== */
+  var waGrid = document.getElementById('waContactsGrid');
+  if (waGrid) {
+    waGrid.innerHTML = WA_CONTACTS.map(function (c) {
+      return (
+        '<div class="p-4 bg-[#FAF9F6] rounded-xl border border-[#E4E1D8] flex flex-col justify-between gap-3">' +
+          '<div>' +
+            '<div class="font-serif font-bold text-base text-[#0F172A]">' + c.name + '</div>' +
+            '<div class="text-xs text-[#0F172A]/70 mt-1">HP: ' + c.phone + '</div>' +
+          '</div>' +
+          '<a href="https://wa.me/' + c.wa + '" target="_blank" rel="noopener noreferrer" class="wa-btn-link w-full">Chat WhatsApp ↗</a>' +
+        '</div>'
+      );
+    }).join('');
+  }
+
   /* ===== Animasi Muncul dari Bawah pada Setiap Section ===== */
   var scrollSections = document.querySelectorAll('.section-scroll');
 
@@ -186,7 +230,7 @@
   setActiveNavLink();
 
   allNavLinks.forEach(function (link) {
-    link.addEventListener('click', function (e) {
+    link.addEventListener('click', function () {
       allNavLinks.forEach(function (l) { l.classList.remove('active'); });
       link.classList.add('active');
 
@@ -222,8 +266,8 @@
 
   function updateVO2() {
     if (!inputAge || !inputHR) return;
-    var age = parseInt(inputAge.value);
-    var hrRest = parseInt(inputHR.value);
+    var age = parseInt(inputAge.value, 10);
+    var hrRest = parseInt(inputHR.value, 10);
     valAge.textContent = age + ' tahun';
     valHR.textContent = hrRest + ' bpm';
 
